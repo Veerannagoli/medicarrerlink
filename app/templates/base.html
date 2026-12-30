@@ -6,11 +6,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="{{ url_for('static',filename='css/site.css') }}"></head><body>
 <header><div class="wrap bar"><a class="brand" href="/"><i class="bi bi-plus-square-fill"></i><span>MedCareerLink<small>Connecting Healthcare Professionals</small></span></a>
-<input type="checkbox" id="menu" aria-label="Open menu"><label for="menu" class="burger"><i class="bi bi-list"></i></label>
-<nav><a href="/">Home</a><a href="/jobs">Find Jobs</a><a href="/employers">Employers</a><a href="/pricing">Pricing</a><a href="/about">About Us</a><a href="/contact">Contact</a>{% if current_user.is_authenticated %}<a class="btn" href="/account">My dashboard</a><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn line">Logout</button></form>{% else %}<a href="/login">Login</a><a class="btn" href="/register">Register</a>{% endif %}</nav></div></header>
+{% if not current_user.is_authenticated %}<a class="btn quick" href="/login">Login/Signup</a>{% endif %}<input type="checkbox" id="menu" aria-label="Open menu"><label for="menu" class="burger"><i class="bi bi-list"></i></label>
+<nav><a href="/">Home</a><a href="/jobs">Jobs</a><a href="/courses">Courses</a><a href="/events">Events</a><a href="/library">Library</a><a href="/employers">Employers</a><a href="/pricing">Pricing</a><a href="/about">About Us</a><a href="/contact">Contact</a>{% if current_user.is_authenticated %}<a class="btn" href="/account">My dashboard</a><form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn line">Logout</button></form>{% else %}<a href="/login">Login</a><a class="btn" href="/register">Register</a>{% endif %}</nav></div></header>
 <main>{% for m in get_flashed_messages() %}<p class="flash wrap" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
 <footer><div class="wrap grid"><div><b>MedCareerLink</b><p>Healthcare recruitment across India.</p></div>
-<div><b>Candidates</b><a href="/jobs">Find jobs</a><a href="/register">Register</a></div>
+<div><b>Candidates</b><a href="/jobs">Find jobs</a><a href="/courses">Courses</a><a href="/events">Events</a><a href="/register">Register</a></div>
 <div><b>Employers</b><a href="/register/employer">Register</a><a href="/pricing">Pricing</a></div>
 <div><b>Company</b><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms and Conditions</a></div></div>
 <p class="wrap">© MedCareerLink</p></footer><script>
@@ -21,4 +21,6 @@ const panes=[...document.querySelectorAll('.pane')];
 function show(){const p=panes.find(x=>'#'+x.id===location.hash)||panes[0];panes.forEach(x=>x.hidden=x!==p);document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.hash==='#'+p.id));scrollTo({top:0,behavior:'instant'})}
 if(panes.length){addEventListener('hashchange',show);show()}
 document.querySelectorAll('header nav a').forEach(a=>{if(a.pathname===location.pathname&&!a.classList.contains('btn'))a.setAttribute('aria-current','page')});
+document.querySelectorAll('[data-scroll]').forEach(b=>b.onclick=()=>{const r=b.closest('section').querySelector('.row');r.scrollBy({left:b.dataset.scroll*r.clientWidth*.9})});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');o.unobserve(e.target)}}));document.querySelectorAll('.reveal').forEach(x=>{if(x.getBoundingClientRect().top>innerHeight){x.classList.add('wait');o.observe(x)}})}
 </script></body></html>

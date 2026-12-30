@@ -18,6 +18,10 @@ def home():
     counts=dict(db.session.execute(db.select(sub.c.category_id,func.count()).group_by(sub.c.category_id)).all())
     return render_template("home.html",cats=cats,counts=counts,jobs=db.session.scalars(live().limit(6)).all())
 
+@bp.get("/<any(courses,events,library):kind>")
+def learn(kind):
+    return render_template("learn.html",kind=kind,q=request.args.get("q","").strip()[:100])
+
 @bp.get("/jobs")
 def jobs():
     q,city,cat=(request.args.get(k,"").strip()[:100] for k in ("q","city","category"))
