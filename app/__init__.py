@@ -26,7 +26,7 @@ def create_app(test_config=None):
         raise RuntimeError("Set SECRET_KEY and DATABASE_URL (see .env.example)")
     db.init_app(app); migrate.init_app(app, db); csrf.init_app(app)
     from .main.routes import bp
-    from ...app import models
+    from . import models
     app.register_blueprint(bp)
     from .auth.routes import bp as auth_bp, init_auth
     init_auth(app); app.register_blueprint(auth_bp)
