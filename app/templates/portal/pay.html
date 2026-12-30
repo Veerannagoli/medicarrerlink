@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<section class="wrap auth"><h1>Pay to publish</h1><p><b>{{ job.title }}</b>, {{ job.city }}</p><p>Job posting fee: ₹{{ order.amount//100 }}</p>
+<button class="btn" type="button" id="pay">Pay ₹{{ order.amount//100 }}</button><p><a href="/account#jobs">Pay later</a></p>
+<form method="post" action="/pay/{{ job.id }}/verify" id="done"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_signature"></form></section>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>document.getElementById('pay').onclick=()=>{if(!window.Razorpay){alert('Payment window did not load. Check your internet and refresh.');return}
+new Razorpay({key:{{ key|tojson }},order_id:{{ order.id|tojson }},amount:{{ order.amount }},currency:'INR',name:'MedCareerLink',description:{{ job.title|tojson }},
+handler:r=>{const f=document.getElementById('done');for(const k in r)if(f[k])f[k].value=r[k];f.submit()}}).open()};</script>{% endblock %}

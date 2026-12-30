@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<section class="wrap auth"><h1>{{ "Employer" if request.args.get("as")=="employer" else "Candidate" }} login</h1>
+<p class="tabs"><a href="/login">Candidate</a><a href="/login?as=employer">Employer</a></p>
+{% include "auth/_social.html" %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="btn">Login</button></form>
+<p><a href="/forgot">Forgot password?</a></p><p>New here? <a href="{{ url_for('auth.register', next=request.args.get('next')) }}">Create an account</a></p></section>{% endblock %}

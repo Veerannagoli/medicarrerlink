@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ job.title }} in {{ job.city }} | MedCareerLink{% endblock %}{% block body %}<section class="wrap">
+<a href="/jobs">Back to jobs</a>{% include "_job.html" %}
+{% for label, text in [('Job description',job.description),('Responsibilities',job.responsibilities),('Qualifications',job.qualifications)] %}{% if text %}<h2>{{ label }}</h2><p class="pre">{{ text }}</p>{% endif %}{% endfor %}
+<p>Openings: {{ job.openings }}{% if job.deadline %}. Apply by {{ job.deadline.strftime('%d %b %Y') }}{% endif %}</p>
+{% if user_role=="candidate" %}<form method="post" action="/jobs/{{ job.id }}/apply"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">Apply now</button></form>{% elif not user_role %}<a class="btn" href="/login?next=/jobs/{{ job.id }}">Login to apply</a> <a class="btn line" href="/register?next=/jobs/{{ job.id }}">New candidate? Register</a>{% else %}<p>To apply, logout and login with a candidate account.</p>{% endif %}</section>{% endblock %}

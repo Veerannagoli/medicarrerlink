@@ -1,0 +1,4 @@
+<article class="job"><h3>{{ job.title }}</h3><p><b>{{ job.organisation.name }}</b>, {{ job.city }}, {{ job.state }}</p>
+<p>{{ job.employment_type }}. Experience: {{ job.min_experience or 0 }}{% if job.max_experience is not none %} to {{ job.max_experience }}{% else %}+{% endif %} years.
+{% if job.salary_min %}Salary ₹{{ '{:,.0f}'.format(job.salary_min) }}{% if job.salary_max %} to ₹{{ '{:,.0f}'.format(job.salary_max) }}{% endif %}.{% endif %}
+{% if job.published_at %}Posted {{ job.published_at.strftime('%d %b %Y') }}.{% endif %}</p><a class="btn line" href="{{ url_for('main.job',job_id=job.id) }}">View details</a></article>

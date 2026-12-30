@@ -1,0 +1,2 @@
+{% for p in config.PROVIDERS %}<a class="social" href="{{ url_for('auth.social',name=p) }}"><i class="bi bi-{{ p }} {{ p }}"></i> Continue with {{ p.title() }}</a>{% endfor %}
+{% if config.PROVIDERS %}<p class="or">or use your email</p>{% endif %}

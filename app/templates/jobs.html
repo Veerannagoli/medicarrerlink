@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Find healthcare jobs | MedCareerLink{% endblock %}{% block body %}<section class="wrap"><h1>Find Jobs</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Designation or speciality" aria-label="Designation"><input name="city" value="{{ city }}" placeholder="City" aria-label="City"><input type="hidden" name="category" value="{{ category }}"><button class="btn">Search Jobs</button></form>
+<p>{{ page.total }} result(s){% if category %} in {{ category.replace('-',' ') }}{% endif %}. <a href="/jobs">Clear filters</a></p>
+{% for job in page.items %}{% include "_job.html" %}{% else %}<p class="job">No matching vacancies. Try a different search.</p>{% endfor %}
+{% if page.has_prev %}<a href="{{ url_for('main.jobs',page=page.prev_num,q=q,city=city,category=category) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('main.jobs',page=page.next_num,q=q,city=city,category=category) }}">Next</a>{% endif %}</section>{% endblock %}

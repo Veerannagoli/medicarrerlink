@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<section class="wrap auth"><h1>Register as {{ kind.title() }}</h1>
+<p class="tabs"><a href="/register/candidate">Candidate</a><a href="/register/employer">Employer</a></p>
+{% if kind=='candidate' %}{% include "auth/_social.html" %}{% endif %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% macro field(n,l,t='text',req=true) %}<label>{{ l }}<input type="{{ t }}" name="{{ n }}" value="{{ '' if t=='password' else f.get(n,'') }}" {% if req %}required{% endif %}></label>{% endmacro %}
+{{ field('name', 'Full name' if kind=='candidate' else 'Hospital or organisation name') }}
+{% if kind=='employer' %}<label>Organisation type<select name="org_type" required>{% for o in org_types %}<option {% if f.get('org_type')==o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>{{ field('contact','Contact person') }}{% endif %}
+{{ field('email','Email' if kind=='candidate' else 'Official email','email') }}{{ field('mobile','Mobile number','tel') }}{{ field('password','Password','password') }}{{ field('confirm','Confirm password','password') }}{{ field('city','City') }}{{ field('state','State') }}
+{% if kind=='candidate' %}<label>Professional category<select name="category" required>{% for c in cats %}<option value="{{ c.id }}" {% if f.get('category')==c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>{% else %}{{ field('website','Website (optional)','url',false) }}{% endif %}
+<button class="btn">Create account</button></form><p>Already registered? <a href="/login">Login</a></p></section>{% endblock %}
